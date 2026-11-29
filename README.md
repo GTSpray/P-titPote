@@ -194,7 +194,7 @@ These guides describe architecture, services, and implementation details:
 - [`docs/trigger.md`](docs/trigger.md) — trigger automations (event-driven; join today), persistence, and gateway execution
 - [`docs/gimme.md`](docs/gimme.md) — gimme utility command dispatch, emoji extraction, and troubleshooting
 - [`docs/poll.md`](docs/poll.md) — poll modal/button lifecycle, persistence, reports, and troubleshooting
-- [`docs/remind.md`](docs/remind.md) — thread idle reminders, hourly loop, and soft-delete cleanup
+- [`docs/remind.md`](docs/remind.md) — thread idle reminders, 10-minute loop, and soft-delete cleanup
 - [`docs/gateway.md`](docs/gateway.md) — Discord Gateway service lifecycle, events, and troubleshooting
 - [`docs/database.md`](docs/database.md) — MikroORM/MariaDB entities, migrations, tests, and runbook
 - [`docs/testing.md`](docs/testing.md) — Vitest setup, TypeScript lint gate, database isolation, mocks, and troubleshooting

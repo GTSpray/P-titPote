@@ -1,8 +1,8 @@
 # Remind command workflow
 
 The `/remind` command stores one idle-bump reminder per Discord thread and posts
-a fixed bump message from an API-side hourly loop when the thread is quiet long
-enough.
+a fixed bump message from an API-side 10-minute loop when the thread is quiet
+long enough.
 
 ## Intent
 
@@ -43,16 +43,20 @@ Contexts are guild-only. Thread checks use `isThreadChannel()` (`PublicThread`,
 - Entity `ThreadRemind`: `server`, `threadId`, `ownerUserId`, `idleDays`,
   `nextTickAt`, optional `lastBumpMessageId`.
 - Unique on `(threadId, deletedAt)` so one active reminder per thread.
-- Index on `nextTickAt` for the hourly due query.
+- Index on `nextTickAt` for the 10-minute due query.
 - Soft-delete sets `deletedAt` (EntityBase filter).
 - Submitting **Activer** sets `nextTickAt` to now so the next loop tick can evaluate it.
 
-## Hourly loop
+## Scheduled loop
 
 `src/shared/remind/remindLoop.ts`:
 
-- `REMIND_INTERVAL_MS` = 1 hour.
+- `REMIND_INTERVAL_MS` = 10 minutes.
 - `startRemindLoop` runs an immediate tick then `setInterval` from `src/api.ts`.
+- If the previous tick is still running when the interval fires, the new tick is
+  skipped and logs `remind tick skipped: previous tick still running`. This keeps
+  slow Discord/API/database work from overlapping with another scheduler pass in
+  the same API process.
 - `runRemindTick(em)` (exported for tests):
   1. Load due `ThreadRemind` rows (`nextTickAt <= now`) with `server`.
   2. Group by `guildId`.
@@ -77,16 +81,17 @@ Errors are isolated per guild and per thread.
 
 - `tests/src/commands/slashs/remind/` — menu and refusal outside a thread.
 - `tests/src/cta/remind/` — activate (modal), status, and off, including archived refusal.
-- `tests/src/shared/remind/remindLoop.spec.ts` — guild leave, nextTick filter,
-  idle reschedule, bump, previous bump delete, archived soft-delete, isolation.
+- `tests/src/shared/remind/remindLoop.spec.ts` — scheduler overlap skip, guild
+  leave, nextTick filter, idle reschedule, bump, previous bump delete, archived
+  soft-delete, isolation.
 - `tests/src/shared/remind/` — `isOlderThanIdleDays`, `computeNextTickAt`.
 
 ## Troubleshooting
 
-| Symptom                     | Likely cause                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------- |
-| “ne marche que dans un fil” | Command run outside a thread.                                                               |
-| “fil est archivé”           | **Activer** on an archived thread, or loop soft-deleted after archive.                      |
-| “déjà un rappel”            | Active row for `threadId`; choose **Désactiver** first.                                     |
-| No bumps                    | Threshold not reached; thread archived (soft-deleted); bot left guild (batch soft-deleted). |
-| Off refused                 | Caller is neither owner nor moderator.                                                      |
+| Symptom                     | Likely cause                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| “ne marche que dans un fil” | Command run outside a thread.                                                                                            |
+| “fil est archivé”           | **Activer** on an archived thread, or loop soft-deleted after archive.                                                   |
+| “déjà un rappel”            | Active row for `threadId`; choose **Désactiver** first.                                                                  |
+| No bumps                    | Threshold not reached; previous tick still running; thread archived (soft-deleted); bot left guild (batch soft-deleted). |
+| Off refused                 | Caller is neither owner nor moderator.                                                                                   |
