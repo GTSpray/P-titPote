@@ -6,8 +6,8 @@ short bump message when a thread stays quiet for too long.
 ### Intent
 
 One automatic reminder per thread (shared by everyone on the server). The bot
-checks about once an hour and only bumps a thread if its last message is older
-than the configured idle period. The bump itself counts as activity, so the
+checks about every ten minutes and only bumps a thread if its last message is
+older than the configured idle period. The bump itself counts as activity, so the
 thread will not be bumped again until it goes quiet for another full period.
 
 ### Thread only
@@ -80,5 +80,5 @@ previous bump message from the bot is still there, it is removed before the new
 one is posted. If someone writes in the thread before the next bump is due, the
 bot removes the last **⬆️** (if still present) and waits again from that
 activity. If the thread has been **archived**, the reminder is removed instead
-of bumping. No scenario video covers the hourly check — only the slash command
-above.
+of bumping. No scenario video covers the automatic check — only the slash
+command above.

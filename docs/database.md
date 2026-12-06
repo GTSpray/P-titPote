@@ -81,7 +81,7 @@ the `/remind` CTA flow. Important columns and constraints:
   as `varchar(50)`.
 - `idle_days` stores the validated 1-30 day threshold.
 - `next_tick_at` is indexed because the API-side reminder loop queries due rows
-  with `nextTickAt <= now` once per hour.
+  with `nextTickAt <= now` every ten minutes.
 - Unique `(thread_id, deleted_at)` enforces one active reminder per thread while
   still allowing a moderator or owner to turn a reminder off and create a new one
   later.
