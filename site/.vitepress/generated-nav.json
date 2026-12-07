@@ -13,12 +13,12 @@
       "link": "/poll/"
     },
     {
-      "text": "/trigger",
-      "link": "/trigger/"
-    },
-    {
       "text": "/remind",
       "link": "/remind/"
+    },
+    {
+      "text": "/trigger",
+      "link": "/trigger/"
     }
   ]
 }
