@@ -1,3 +1,9 @@
+## [1.15.18](https://github.com/GTSpray/P-titPote/compare/v1.15.17...v1.15.18) (2026-12-07)
+
+### :repeat: Chore
+
+* **deps:** bump vitest from 5.1.1 to 5.1.2 ([#360](https://github.com/GTSpray/P-titPote/issues/360)) ([ccb4c0a](https://github.com/GTSpray/P-titPote/commit/ccb4c0a57023f9d64f8b8b53e23bd7c301513257))
+
 ## [1.15.17](https://github.com/GTSpray/P-titPote/compare/v1.15.16...v1.15.17) (2026-12-07)
 
 ### :memo: Documentation
