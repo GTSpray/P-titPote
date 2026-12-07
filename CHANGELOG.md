@@ -1,3 +1,9 @@
+## [1.15.21](https://github.com/GTSpray/P-titPote/compare/v1.15.20...v1.15.21) (2026-12-07)
+
+### :repeat: Chore
+
+* **deps:** bump utf-8-validate from 6.0.6 to 6.1.0 ([#363](https://github.com/GTSpray/P-titPote/issues/363)) ([bedb338](https://github.com/GTSpray/P-titPote/commit/bedb338b9b1855ec78b4cfaaef146e9f61a16df8))
+
 ## [1.15.20](https://github.com/GTSpray/P-titPote/compare/v1.15.19...v1.15.20) (2026-12-07)
 
 ### :repeat: Chore
