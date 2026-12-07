@@ -1,3 +1,9 @@
+## [1.15.20](https://github.com/GTSpray/P-titPote/compare/v1.15.19...v1.15.20) (2026-12-07)
+
+### :repeat: Chore
+
+* **deps:** bump discord-api-types from 0.38.59 to 0.38.62 ([#362](https://github.com/GTSpray/P-titPote/issues/362)) ([81d22d3](https://github.com/GTSpray/P-titPote/commit/81d22d3ca38cd6eeab766d0e5e1e1d34a941051d))
+
 ## [1.15.19](https://github.com/GTSpray/P-titPote/compare/v1.15.18...v1.15.19) (2026-12-07)
 
 ### :repeat: Chore
