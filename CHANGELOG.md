@@ -1,3 +1,13 @@
+## [1.15.17](https://github.com/GTSpray/P-titPote/compare/v1.15.16...v1.15.17) (2026-12-07)
+
+### :memo: Documentation
+
+* update reminder loop runbook ([#364](https://github.com/GTSpray/P-titPote/issues/364)) ([1f363c5](https://github.com/GTSpray/P-titPote/commit/1f363c56328276a300cc8b9dfbbd46fb3314fcf0))
+
+### :repeat: Chore
+
+* **deps:** bump @types/node from 26.6.6 to 26.6.11 ([#359](https://github.com/GTSpray/P-titPote/issues/359)) ([1438f53](https://github.com/GTSpray/P-titPote/commit/1438f536e15c4a45311215af5de898fe4d2d76c2))
+
 ## [1.15.16](https://github.com/GTSpray/P-titPote/compare/v1.15.15...v1.15.16) (2026-11-25)
 
 ### :repeat: Chore
