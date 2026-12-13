@@ -65,9 +65,9 @@ Review dependency updates as operational changes:
 
 - Keep npm updates paired with the generated `package-lock.json`; do not edit
   the lockfile by hand.
-- Run the normal quality gate (`make build`, `make test`, `make lint`) before
+- Run the normal quality gate (`make ci`, `make test`, `make lint`) before
   merge. For docs-only or Docker-unavailable environments, use the closest local
-  npm checks and let CI verify the Compose path.
+  npm checks such as `npm run build` and let CI verify the Compose path.
 - For MikroORM bumps, also run `make db-check` after a build and review
   [`docs/database.md`](database.md) for migration/snapshot expectations.
 - For Docker base image or MariaDB image bumps, confirm `make ci` can build and
