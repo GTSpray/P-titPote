@@ -171,12 +171,13 @@ make stop       # Stop the bot
 #### Development
 
 ```bash
-make dev             # Run in dev container
-make build           # Transpile TypeScript (dev mode)
+make dev             # Run in dev container (builds TypeScript once first)
+make tsc             # Rebuild TypeScript on source/config changes
 make test            # Run test suite
 make testw           # Run test suite in watch mode
 make docs       # Regenerate usage doc scenario GIFs and WebMs
 make docs-site  # Build the VitePress user docs site
+npm run build        # Transpile TypeScript locally after npm install
 ```
 
 > When developing, after running `make dev`, run `make install` inside the

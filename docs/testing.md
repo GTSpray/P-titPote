@@ -66,6 +66,29 @@ Important compiler constraints from the root config:
 - `noImplicitReturns`, `noFallthroughCasesInSwitch`, and `noImplicitOverride`
   turn common control-flow mistakes into build failures.
 
+## Build and watch mode
+
+Use the local npm script for a one-shot TypeScript build when dependencies are
+installed outside Docker:
+
+```bash
+npm run build # one TypeScript build
+make tsc      # rebuild on source/config changes in the development container
+```
+
+The CI Compose path also runs `npm run build` inside `make ci` before starting
+services for tests and linting.
+
+`make tsc` intentionally does not call `tsc -w`. The project currently uses
+TypeScript 7, whose native watcher relies on filesystem notifications that do
+not reliably fire for host edits seen through Docker bind mounts. The target
+runs `nodemon -L` instead, watching `src`, `tsconfig.json`, and `global.d.ts`,
+then executing `npm run build` after each change.
+
+Run `make dev` first when you need the API or gateway containers available while
+the watcher rebuilds `dist/`; the `dev:api` and `dev:gateway` npm scripts run
+the compiled files with nodemon from `dist/src`.
+
 ## Vitest configuration
 
 `vitest.config.ts` is the entry point for the suite:
