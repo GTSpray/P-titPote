@@ -1,3 +1,9 @@
+## [1.15.22](https://github.com/GTSpray/P-titPote/compare/v1.15.21...v1.15.22) (2026-12-14)
+
+### :repeat: Chore
+
+* **deps:** bump @types/node from 26.6.11 to 26.6.12 ([#366](https://github.com/GTSpray/P-titPote/issues/366)) ([ec4d39a](https://github.com/GTSpray/P-titPote/commit/ec4d39ab3fd5fc52e6f05af403ad86de286a52b7))
+
 ## [1.15.21](https://github.com/GTSpray/P-titPote/compare/v1.15.20...v1.15.21) (2026-12-07)
 
 ### :repeat: Chore
