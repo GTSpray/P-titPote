@@ -1,3 +1,13 @@
+## [1.15.23](https://github.com/GTSpray/P-titPote/compare/v1.15.22...v1.15.23) (2026-12-14)
+
+### :memo: Documentation
+
+* document TypeScript watch workflow ([#365](https://github.com/GTSpray/P-titPote/issues/365)) ([526ac0e](https://github.com/GTSpray/P-titPote/commit/526ac0ed9aa8e2c82f326da373d4a4b79e7f93f2))
+
+### :repeat: Chore
+
+* **deps:** bump prettier from 3.10.1 to 3.10.2 ([#367](https://github.com/GTSpray/P-titPote/issues/367)) ([31c3d18](https://github.com/GTSpray/P-titPote/commit/31c3d18a04945aab8475320d4cc37bafea75bf39))
+
 ## [1.15.22](https://github.com/GTSpray/P-titPote/compare/v1.15.21...v1.15.22) (2026-12-14)
 
 ### :repeat: Chore
