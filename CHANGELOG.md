@@ -1,3 +1,9 @@
+## [1.15.24](https://github.com/GTSpray/P-titPote/compare/v1.15.23...v1.15.24) (2026-12-15)
+
+### :repeat: Chore
+
+* **deps:** bump ws from 8.23.0 to 8.23.2 ([#369](https://github.com/GTSpray/P-titPote/issues/369)) ([34d05d6](https://github.com/GTSpray/P-titPote/commit/34d05d67c0015277e27d4b0f7e5e116060f63a16))
+
 ## [1.15.23](https://github.com/GTSpray/P-titPote/compare/v1.15.22...v1.15.23) (2026-12-14)
 
 ### :memo: Documentation
