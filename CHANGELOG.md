@@ -1,3 +1,9 @@
+## [1.15.25](https://github.com/GTSpray/P-titPote/compare/v1.15.24...v1.15.25) (2026-12-15)
+
+### :repeat: Chore
+
+* **deps:** bump semantic-release from 26.0.1 to 26.0.2 ([#368](https://github.com/GTSpray/P-titPote/issues/368)) ([c1ed973](https://github.com/GTSpray/P-titPote/commit/c1ed973e034d2e82c6a9eba18c312b5312593a3a))
+
 ## [1.15.24](https://github.com/GTSpray/P-titPote/compare/v1.15.23...v1.15.24) (2026-12-15)
 
 ### :repeat: Chore
