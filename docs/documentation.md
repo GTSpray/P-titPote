@@ -53,8 +53,12 @@ Build the user docs site locally with:
 make docs-site
 ```
 
-This runs `npm ci && npm run build` in `site/`. The `site` package build first
-runs `site/scripts/prepare-user-docs.mjs`, which:
+This runs `npm ci && npm run build` in `site/`. The site package declares the
+same Node.js 26+ requirement as the application package, and the GitHub Pages
+workflow installs Node 26 before building. Upgrade local Node before running the
+site npm scripts directly, or use CI/GitHub Actions to verify the Pages build.
+
+The `site` package build first runs `site/scripts/prepare-user-docs.mjs`, which:
 
 1. Clears ignored generated content under `site/content/`.
 2. Copies `assets/ptitpote*.png` into the site public assets.
@@ -102,3 +106,4 @@ They remain linked from `README.md`.
 | Site build has stale pages locally | Remove ignored `site/content` and rerun `make docs-site`; the prepare script normally clears it first.          |
 | GitHub Pages did not deploy        | Confirm the PR touched `docs/usage/**`, `site/**`, or the docs workflow, or run the workflow manually.          |
 | `make docs` fails before capture   | Docker must be available because the capture target pulls and runs the doc-studio image.                        |
+| `npm ci` reports `EBADENGINE`      | Confirm local Node is 26 or newer; both `package.json` files and the docs workflow are pinned to Node 26+.      |
