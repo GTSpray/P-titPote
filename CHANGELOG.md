@@ -1,3 +1,9 @@
+## [1.15.28](https://github.com/GTSpray/P-titPote/compare/v1.15.27...v1.15.28) (2026-12-22)
+
+### :repeat: Chore
+
+* **deps:** bump @semantic-release/git from 11.0.1 to 12.0.0 ([#375](https://github.com/GTSpray/P-titPote/issues/375)) ([099fcf9](https://github.com/GTSpray/P-titPote/commit/099fcf995523e1a30d1285f304362b1e6d33eeda))
+
 ## [1.15.27](https://github.com/GTSpray/P-titPote/compare/v1.15.26...v1.15.27) (2026-12-21)
 
 ### :repeat: Chore
