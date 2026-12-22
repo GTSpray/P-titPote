@@ -1,3 +1,9 @@
+## [1.15.30](https://github.com/GTSpray/P-titPote/compare/v1.15.29...v1.15.30) (2026-12-22)
+
+### :repeat: Chore
+
+* **deps:** bump @semantic-release/commit-analyzer from 13.0.1 to 14.0.0 ([#372](https://github.com/GTSpray/P-titPote/issues/372)) ([452a6a1](https://github.com/GTSpray/P-titPote/commit/452a6a1da1191dacfd6775b95c35864e3567160f))
+
 ## [1.15.29](https://github.com/GTSpray/P-titPote/compare/v1.15.28...v1.15.29) (2026-12-22)
 
 ### :repeat: Chore
