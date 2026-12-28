@@ -1,3 +1,9 @@
+## [1.15.36](https://github.com/GTSpray/P-titPote/compare/v1.15.35...v1.15.36) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** dependabot group for semantic-release and compose images ([#383](https://github.com/GTSpray/P-titPote/issues/383)) ([8ece450](https://github.com/GTSpray/P-titPote/commit/8ece4505d98f07f2a7ae1c679b090a4239ce4b56))
+
 ## [1.15.35](https://github.com/GTSpray/P-titPote/compare/v1.15.34...v1.15.35) (2026-12-28)
 
 ### :repeat: Chore
