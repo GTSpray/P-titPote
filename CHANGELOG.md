@@ -1,3 +1,9 @@
+## [1.15.32](https://github.com/GTSpray/P-titPote/compare/v1.15.31...v1.15.32) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump @semantic-release/changelog from 7.0.0 to 8.0.0 ([#380](https://github.com/GTSpray/P-titPote/issues/380)) ([c5b85d1](https://github.com/GTSpray/P-titPote/commit/c5b85d120ec2f7b75e87dd6960fd594b9f72aa15))
+
 ## [1.15.31](https://github.com/GTSpray/P-titPote/compare/v1.15.30...v1.15.31) (2026-12-28)
 
 ### :repeat: Chore
