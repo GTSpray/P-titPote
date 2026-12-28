@@ -23,6 +23,11 @@ npm run test # vitest --config ./vitest.config.ts run
 Use the npm script directly only when dependencies are installed locally and a
 MariaDB server is reachable at the test config host (`dbtest`).
 
+Local npm commands require Node.js 26 or newer, matching the root
+`package.json` engine, GitHub Actions, and Docker images. If a workstation is on
+an older Node release, prefer the Docker-backed Makefile targets until Node is
+upgraded.
+
 ## CI quality gate
 
 `.github/workflows/qa.yml` runs on every push and can also be started manually
@@ -174,3 +179,6 @@ Use the existing fixtures before adding new test infrastructure:
 - **`tsc` reports that a type must be imported with a type-only import:** split
   mixed imports so values stay in a normal `import` and types move to
   `import type`.
+- **`npm ci`, `npm run build`, or `npm run lint` reports `EBADENGINE`:** check
+  `node --version`. The app and docs site both declare `>=26.x`; use Node 26+
+  locally or run the Docker-backed Makefile target for the same workflow.
