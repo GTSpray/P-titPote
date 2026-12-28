@@ -79,6 +79,39 @@ Review dependency updates as operational changes:
 - For GitHub Actions bumps, inspect permission changes and action release notes;
   do not broaden workflow permissions just to satisfy an update.
 
+### Release-tooling updates
+
+`semantic-release` and the `@semantic-release/*` plugins are development
+dependencies, but they are part of the production release path. Treat updates to
+those packages as release-pipeline changes rather than application-only npm
+bumps.
+
+Before merging a release-tooling update:
+
+- Compare the package release notes with `.releaserc.json`. This repository
+  explicitly sets the `conventionalcommits` preset, custom release rules, release
+  notes sections, Git assets, and the GitHub release asset; upstream default
+  preset changes should not affect the pipeline unless this config changes.
+- Check parser or `BREAKING CHANGE` note changes carefully. They can alter
+  whether commits are considered releasing, major, or only included in release
+  notes.
+- Confirm `.github/workflows/release.yml` still runs a supported Node.js 26.x
+  version. The current semantic-release plugin majors record `node: >=26.13` in
+  `package-lock.json`, so local Node 22/24 test results are not representative
+  for this workflow.
+- Review plugin permission and asset requirements against the workflow's
+  `contents`, `issues`, `pull-requests`, and `packages` permissions. Do not
+  broaden permissions unless the package changelog or the release config requires
+  it.
+
+The QA workflow does not run `npx semantic-release`; the first real execution is
+the Release workflow on `main` or a manual `workflow_dispatch`. For pre-merge
+confidence, keep the normal build/test/lint gate green and, when Docker is
+available, run `make bundle` to verify the release archive input still builds.
+After merging, inspect the first Release run's `Release` step, the generated
+`chore(release): <version>` commit, and whether the GHCR image steps ran only
+when the package version changed.
+
 Node version drift is the most common local pitfall. The app declares
 `"node": ">=26.x"`, CI workflows request Node.js 26, and the runtime image uses
 `node:26-slim`. `actions/setup-node` resolves the latest matching 26.x release,
@@ -168,6 +201,9 @@ see [`docs/database.md`](database.md).
 - **Release ran but no image was pushed:** compare the `Get version before
 release` and `Get version after release` steps. The GHCR login and image
   builds are skipped when the version is unchanged.
+- **Release fails after a semantic-release plugin bump:** check the plugin's
+  required Node.js version, parser/preset changes, and any new GitHub permission
+  or asset requirements before changing workflow permissions.
 - **Pulling `latest` or `<version>` fails:** use an arch-specific tag such as
   `ghcr.io/gtspray/ptitpote:<version>-amd64` or
   `ghcr.io/gtspray/ptitpote:<version>-arm64`. The workflow does not publish
