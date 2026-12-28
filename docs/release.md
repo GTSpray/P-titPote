@@ -48,12 +48,12 @@ but a Docker image is pushed only when semantic-release produces a new version.
 Dependabot is configured in `.github/dependabot.yml` to check four ecosystems
 weekly:
 
-| Ecosystem      | Scope                                    | Notes                                                                 |
-| -------------- | ---------------------------------------- | --------------------------------------------------------------------- |
-| npm            | `/package.json` and `/package-lock.json` | `@mikro-orm/*` and semantic-release packages are grouped separately.   |
+| Ecosystem      | Scope                                    | Notes                                                                |
+| -------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| npm            | `/package.json` and `/package-lock.json` | `@mikro-orm/*` and semantic-release packages are grouped separately. |
 | Docker         | Dockerfiles under `/docker/**/*`         | Used by local, CI, and production image builds (`node` base images). |
 | Docker Compose | Compose files at the repository root     | Service `image:` pins such as MariaDB in dev, CI, and production.    |
-| GitHub Actions | workflows under `.github/workflows/`     | Uses the `chore(deps): ` commit-message prefix.                       |
+| GitHub Actions | workflows under `.github/workflows/`     | Uses the `chore(deps): ` commit-message prefix.                      |
 
 Most npm and GitHub Actions dependency PRs use `chore(deps): ...`. Because
 `chore` is mapped to a patch release, merging one to `main` normally creates a
