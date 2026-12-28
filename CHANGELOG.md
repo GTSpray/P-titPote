@@ -1,3 +1,9 @@
+## [1.15.34](https://github.com/GTSpray/P-titPote/compare/v1.15.33...v1.15.34) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump discord.js from 14.28.1 to 14.29.0 ([#379](https://github.com/GTSpray/P-titPote/issues/379)) ([7f046ea](https://github.com/GTSpray/P-titPote/commit/7f046eaa3b47a8423ea8a370cec2da03c735eda8))
+
 ## [1.15.33](https://github.com/GTSpray/P-titPote/compare/v1.15.32...v1.15.33) (2026-12-28)
 
 ### :repeat: Chore
