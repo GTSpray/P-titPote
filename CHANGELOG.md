@@ -1,3 +1,9 @@
+## [1.15.41](https://github.com/GTSpray/P-titPote/compare/v1.15.40...v1.15.41) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump the semantic-release group across 1 directory with 3 updates ([#385](https://github.com/GTSpray/P-titPote/issues/385)) ([3cc4738](https://github.com/GTSpray/P-titPote/commit/3cc4738a8d728ec0bb5ec033b20343e940009659))
+
 ## [1.15.40](https://github.com/GTSpray/P-titPote/compare/v1.15.39...v1.15.40) (2026-12-28)
 
 ### :repeat: Chore
