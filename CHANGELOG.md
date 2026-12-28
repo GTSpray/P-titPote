@@ -1,3 +1,9 @@
+## [1.15.33](https://github.com/GTSpray/P-titPote/compare/v1.15.32...v1.15.33) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump the mikro-orm group across 1 directory with 5 updates ([#377](https://github.com/GTSpray/P-titPote/issues/377)) ([5b9de8f](https://github.com/GTSpray/P-titPote/commit/5b9de8fd31b47f867c4e7f576dc69cd35b80d320))
+
 ## [1.15.32](https://github.com/GTSpray/P-titPote/compare/v1.15.31...v1.15.32) (2026-12-28)
 
 ### :repeat: Chore
