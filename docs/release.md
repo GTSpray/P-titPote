@@ -16,9 +16,12 @@ manually with `workflow_dispatch`:
    `dist/src`.
 5. `npx semantic-release` reads `.releaserc.json`, updates release metadata, and
    uploads `ptitpote.tar.gz` to the GitHub release as **JS distribution**.
-6. If `package.json` changed version during semantic-release, the workflow sets
-   up QEMU and Docker Buildx, logs in to GHCR with `GITHUB_TOKEN`, and builds
-   two architecture-specific images (not a single multi-arch manifest):
+6. If `package.json` changed version during semantic-release, the workflow logs
+   in to GHCR with `GITHUB_TOKEN` and builds two architecture-specific images
+   (not a single multi-arch manifest). `linux/amd64` is built on
+   `ubuntu-latest`; `linux/arm64` runs in a separate job on the native
+   `ubuntu-24.04-arm` runner so `npm ci` inside the Dockerfile does not rely on
+   QEMU emulation (which can crash Node with illegal-instruction errors):
 
    ```text
    ghcr.io/gtspray/ptitpote:<version>-amd64   # linux/amd64
