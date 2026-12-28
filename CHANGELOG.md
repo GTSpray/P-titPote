@@ -1,3 +1,9 @@
+## [1.15.31](https://github.com/GTSpray/P-titPote/compare/v1.15.30...v1.15.31) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump typescript from 7.0.2 to 7.1.2 ([#381](https://github.com/GTSpray/P-titPote/issues/381)) ([06b311e](https://github.com/GTSpray/P-titPote/commit/06b311e5111801bf8de18ceeaf4ff8f30b79cfa1))
+
 ## [1.15.30](https://github.com/GTSpray/P-titPote/compare/v1.15.29...v1.15.30) (2026-12-22)
 
 ### :repeat: Chore
