@@ -1,3 +1,13 @@
+## [1.15.39](https://github.com/GTSpray/P-titPote/compare/v1.15.38...v1.15.39) (2026-12-28)
+
+### :repeat: CI
+
+* **release:** build arm64 image on native ARM runner ([#390](https://github.com/GTSpray/P-titPote/issues/390)) ([b98aa2e](https://github.com/GTSpray/P-titPote/commit/b98aa2e341faa0537af2281eadbdd3a5e54f9421))
+
+### :repeat: Chore
+
+* **deps:** bump prettier from 3.10.2 to 3.10.3 ([#387](https://github.com/GTSpray/P-titPote/issues/387)) ([0964e91](https://github.com/GTSpray/P-titPote/commit/0964e91980b86e0f1a132670474d3107ca43dbb1))
+
 ## [1.15.38](https://github.com/GTSpray/P-titPote/compare/v1.15.37...v1.15.38) (2026-12-28)
 
 ### :repeat: Chore
