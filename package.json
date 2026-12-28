@@ -1,7 +1,7 @@
 {
   "name": "ptitpote",
   "private": true,
-  "version": "1.15.37",
+  "version": "1.15.38",
   "description": "a discord bot",
   "main": "api.js",
   "type": "module",
