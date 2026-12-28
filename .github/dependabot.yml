@@ -1,5 +1,5 @@
 # Basic `dependabot.yml` file with
-# minimum configuration for three package managers
+# minimum configuration for package managers and ecosystems
 
 version: 2
 updates:
@@ -14,6 +14,10 @@ updates:
       mikro-orm:
         patterns:
           - '@mikro-orm/*'
+      semantic-release:
+        patterns:
+          - 'semantic-release'
+          - '@semantic-release/*'
     commit-message:
       prefix: 'chore(deps): '
 
@@ -25,6 +29,16 @@ updates:
     # Check for updates once a week
     schedule:
       interval: 'weekly'
+    commit-message:
+      prefix: 'chore(deps): '
+
+  # Enable version updates for Docker Compose service images
+  - package-ecosystem: 'docker-compose'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: 'chore(deps): '
 
   # Enable version updates for GitHub Actions
   - package-ecosystem: 'github-actions'
