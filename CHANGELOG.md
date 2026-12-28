@@ -1,3 +1,9 @@
+## [1.15.37](https://github.com/GTSpray/P-titPote/compare/v1.15.36...v1.15.37) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump mariadb from 12.3.3-noble to 12.3.4-noble ([#384](https://github.com/GTSpray/P-titPote/issues/384)) ([3da092d](https://github.com/GTSpray/P-titPote/commit/3da092d4aaeba0986026259638e44859a4c4c5b8))
+
 ## [1.15.36](https://github.com/GTSpray/P-titPote/compare/v1.15.35...v1.15.36) (2026-12-28)
 
 ### :repeat: Chore
