@@ -1,3 +1,9 @@
+## [1.15.42](https://github.com/GTSpray/P-titPote/compare/v1.15.41...v1.15.42) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump conventional-changelog-conventionalcommits from 10.4.1 to 10.4.3 ([#388](https://github.com/GTSpray/P-titPote/issues/388)) ([9794818](https://github.com/GTSpray/P-titPote/commit/9794818cc07ea820dccb587433a79c7c1ecd0dd4))
+
 ## [1.15.41](https://github.com/GTSpray/P-titPote/compare/v1.15.40...v1.15.41) (2026-12-28)
 
 ### :repeat: Chore
