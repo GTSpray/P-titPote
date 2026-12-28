@@ -31,14 +31,16 @@ upgraded.
 ## CI quality gate
 
 `.github/workflows/qa.yml` runs on every push and can also be started manually
-with `workflow_dispatch`. The job:
+with `workflow_dispatch`. Concurrent runs on the same ref cancel the older one.
+The job:
 
 1. Copies `.env.sample` to `.env`.
-2. Runs `make ci` to install dependencies, build TypeScript, and start the CI
-   Compose stack.
+2. Runs `make ci` to start only the `dbtest` MariaDB service, install
+   dependencies, and build TypeScript in the CI Compose stack.
 3. Runs `make test`.
 4. Runs `make lint`.
-5. Builds the production Docker image once with `docker/ptitpote/Dockerfile`.
+5. Builds the production Docker image once with `docker/ptitpote/Dockerfile`,
+   using GitHub Actions layer cache.
 
 Keep local commands aligned with these Makefile targets so failures reproduce
 the same path CI uses.
@@ -81,8 +83,9 @@ npm run build # one TypeScript build
 make tsc      # rebuild on source/config changes in the development container
 ```
 
-The CI Compose path also runs `npm run build` inside `make ci` before starting
-services for tests and linting.
+The CI Compose path also runs `npm run build` inside `make ci`. `make ci`
+starts `dbtest` in the background first so MariaDB can boot while `npm ci` and
+`tsc` run, then waits until `dbtest` is healthy before returning.
 
 `make tsc` intentionally does not call `tsc -w`. The project currently uses
 TypeScript 7, whose native watcher relies on filesystem notifications that do
@@ -116,7 +119,10 @@ Tests run with Vitest globals enabled, so specs use `describe`, `it`, and
 ## Database isolation
 
 Tests use a separate MariaDB service named `dbtest` from
-`docker-compose.dev.yml`. The test connection lives in
+`docker-compose.dev.yml`. The CI overlay (`docker-compose.ci.yml`) starts only
+that service: it builds the `api` image at the `ptitpotebase` target, bind-mounts
+the repository, and does not start long-running `api`, `gateway`, `database`, or
+`localtunnel` containers. The test connection lives in
 `tests/mkro-orm-test.config.ts`:
 
 | Setting  | Value                         |

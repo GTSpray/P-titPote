@@ -9,11 +9,19 @@ services:
     build:
       context: .
       dockerfile: docker/ptitpote/Dockerfile
-      target: ptitpotebuilder
+      target: ptitpotebase
     entrypoint: []
+    depends_on: !override
+      dbtest:
+        condition: service_healthy
     volumes:
       - ${PWD}:/app/
+  gateway:
+    profiles:
+      - full-stack
+  database:
+    profiles:
+      - full-stack
   localtunnel:
-    restart: no
-    image: mariadb:12.3.4-noble
-    command: 'ls'
+    profiles:
+      - full-stack
