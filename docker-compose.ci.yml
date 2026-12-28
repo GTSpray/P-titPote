@@ -15,5 +15,5 @@ services:
       - ${PWD}:/app/
   localtunnel:
     restart: no
-    image: mariadb:12.3.3-noble
+    image: mariadb:12.3.4-noble
     command: 'ls'
