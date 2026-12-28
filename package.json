@@ -68,7 +68,7 @@
     "discord-api-types": "^0.38.65",
     "node-mocks-http": "^1.18.1",
     "nodemon": "^3.1.14",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "semantic-release": "^26.0.2",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
