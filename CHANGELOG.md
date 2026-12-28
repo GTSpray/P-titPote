@@ -1,3 +1,9 @@
+## [1.15.35](https://github.com/GTSpray/P-titPote/compare/v1.15.34...v1.15.35) (2026-12-28)
+
+### :repeat: Chore
+
+* **deps:** bump bufferutil from 4.2.0 to 4.3.0 ([#378](https://github.com/GTSpray/P-titPote/issues/378)) ([2f54401](https://github.com/GTSpray/P-titPote/commit/2f54401a5dd39fe4d40675043d1553e83f0cf3f8))
+
 ## [1.15.34](https://github.com/GTSpray/P-titPote/compare/v1.15.33...v1.15.34) (2026-12-28)
 
 ### :repeat: Chore
