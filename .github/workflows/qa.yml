@@ -3,10 +3,17 @@ on:
   push:
   workflow_dispatch:
 
+concurrency:
+  group: qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   QA:
     name: Apply Quality Gate
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@v7
       - name: Prepare ci env
@@ -17,5 +24,15 @@ jobs:
         run: make test
       - name: Lint
         run: make lint
+      - uses: docker/setup-buildx-action@v4
       - name: Build Docker image
-        run: docker build -f docker/ptitpote/Dockerfile -t ptitpote:ci .
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/ptitpote/Dockerfile
+          tags: ptitpote:ci
+          push: false
+          provenance: false
+          sbom: false
+          cache-from: type=gha,scope=ptitpote-amd64
+          cache-to: type=gha,mode=max,scope=ptitpote-amd64

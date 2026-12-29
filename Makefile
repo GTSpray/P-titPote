@@ -120,7 +120,7 @@ testw: os
 
 ## Format all files with Prettier (need containers as developpement mode)
 pretty: os
-	$(DC_CMD_CI) run --entrypoint "" api npx prettier . --write
+	$(DC_CMD_CI) run --no-deps --entrypoint "" api npx prettier . --write
 
 ## Run shell inside bot container
 sh: os
@@ -147,13 +147,13 @@ docs-site: os
 
 ## Run containers as ci mode
 ci: os
-	$(DC_CMD_CI) run --entrypoint "" api npm ci
-	$(DC_CMD_CI) run --entrypoint "" api npm run build
-	$(DC_CMD_CI) up -d --remove-orphans
+	$(DC_CMD_CI) up -d dbtest --remove-orphans
+	$(DC_CMD_CI) run --no-deps --entrypoint "" api sh -c "npm ci && npm run build"
+	$(DC_CMD_CI) up dbtest --wait
 
 ## Lint formatting (Prettier) and TypeScript (tests)
 lint: os
-	$(DC_CMD_CI) run --entrypoint "" api npm run lint
+	$(DC_CMD_CI) run --no-deps --entrypoint "" api npm run lint
 
 ## Run tests (need containers as developpement mode)
 test: os

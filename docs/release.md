@@ -9,19 +9,18 @@ runtime image to GitHub Container Registry when a new release is cut.
 manually with `workflow_dispatch`:
 
 1. `actions/checkout` fetches full history so semantic-release can inspect tags.
-2. `actions/setup-node` installs Node.js 26.
-3. `.env.sample` is copied to `.env` for Docker-based build commands.
-4. `make bundle` builds TypeScript in the CI Compose stack using the
-   `ptitpotebuilder` Dockerfile target and creates `ptitpote.tar.gz` from
-   `dist/src`.
-5. `npx semantic-release` reads `.releaserc.json`, updates release metadata, and
+2. `actions/setup-node` installs Node.js 26 with the npm cache.
+3. `npm ci` and `npm run bundle` create `ptitpote.tar.gz` from `dist/src` on the
+   runner (no Compose stack).
+4. `npx semantic-release` reads `.releaserc.json`, updates release metadata, and
    uploads `ptitpote.tar.gz` to the GitHub release as **JS distribution**.
-6. If `package.json` changed version during semantic-release, the workflow logs
-   in to GHCR with `GITHUB_TOKEN` and builds two architecture-specific images
-   (not a single multi-arch manifest). `linux/amd64` is built on
-   `ubuntu-latest`; `linux/arm64` runs in a separate job on the native
-   `ubuntu-24.04-arm` runner so `npm ci` inside the Dockerfile does not rely on
-   QEMU emulation (which can crash Node with illegal-instruction errors):
+5. If `package.json` changed version during semantic-release, a follow-up matrix
+   job builds and pushes two architecture-specific images (not a single
+   multi-arch manifest). `linux/amd64` builds on `ubuntu-latest`; `linux/arm64`
+   builds natively on `ubuntu-24.04-arm` so `npm ci` inside the Dockerfile does
+   not rely on QEMU emulation (which can crash Node with illegal-instruction
+   errors). Both use GitHub Actions layer cache and check out the release
+   commit SHA:
 
    ```text
    ghcr.io/gtspray/ptitpote:<version>-amd64   # linux/amd64
@@ -74,8 +73,9 @@ Review dependency updates as operational changes:
   npm checks such as `npm run build` and let CI verify the Compose path.
 - For MikroORM bumps, also run `make db-check` after a build and review
   [`docs/database.md`](database.md) for migration/snapshot expectations.
-- For Docker base image or MariaDB image bumps, confirm `make ci` can build and
-  start the Compose stack, then check both `api` and `gateway` logs.
+- For Docker base image or MariaDB image bumps, confirm `make ci` can build the
+  CI image and start `dbtest`, then use `make dev` and check both `api` and
+  `gateway` logs.
 - For GitHub Actions bumps, inspect permission changes and action release notes;
   do not broaden workflow permissions just to satisfy an update.
 
@@ -107,7 +107,8 @@ Before merging a release-tooling update:
 The QA workflow does not run `npx semantic-release`; the first real execution is
 the Release workflow on `main` or a manual `workflow_dispatch`. For pre-merge
 confidence, keep the normal build/test/lint gate green and, when Docker is
-available, run `make bundle` to verify the release archive input still builds.
+available, run `npm run bundle` (or `make bundle`) to verify the release
+archive input still builds.
 After merging, inspect the first Release run's `Release` step, the generated
 `chore(release): <version>` commit, and whether the GHCR image steps ran only
 when the package version changed.
@@ -134,10 +135,12 @@ The Dockerfile has three stages:
 | `ptitpotebuilder` | Installs dev dependencies, copies source, and runs `npm run build`.     |
 | default           | Copies `dist/`, installs `npm ci --omit=dev`, and runs as `node`.       |
 
-A separate `ptitpotebuilder` target is used by development and CI Compose files;
-it keeps dev dependencies and is meant for local volume-mounted workflows. The
-default production stage keeps only compiled output and production dependencies,
-then uses `docker/ptitpote/entrypoint.sh` to start one of three modes.
+A separate `ptitpotebuilder` target is used by the development Compose file; it
+keeps dev dependencies and is meant for local volume-mounted workflows. The CI
+Compose overlay builds `ptitpotebase` instead, because it bind-mounts the
+repository and runs `npm ci` / `tsc` in the container. The default production
+stage keeps only compiled output and production dependencies, then uses
+`docker/ptitpote/entrypoint.sh` to start one of three modes.
 
 Production Compose (`make start`) builds the same image for `api` and `gateway`,
 passing the mode to the entrypoint:
@@ -164,19 +167,22 @@ If no mode is provided, the image defaults to `both`, which imports
 
 Use the path that matches the target environment:
 
-| Path                 | Command or workflow                  | Image/runtime behavior                                                              |
-| -------------------- | ------------------------------------ | ----------------------------------------------------------------------------------- |
-| Local production     | `make start`                         | Builds the default production stage and starts `api` + `gateway` containers.        |
-| Local development    | `make dev`                           | Builds `ptitpotebuilder`, bind-mounts source, and runs watch entrypoints.           |
-| CI quality gate      | `.github/workflows/qa.yml`           | Runs `make ci`, tests, lint, then builds the production image once.                 |
-| Release archive      | `make bundle` in `release.yml`       | Builds TypeScript in the CI Compose stack and uploads `ptitpote.tar.gz`.            |
-| Published GHCR image | Docker Buildx steps in `release.yml` | Builds the default production stage separately for `linux/amd64` and `linux/arm64`. |
+| Path                 | Command or workflow               | Image/runtime behavior                                                                 |
+| -------------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
+| Local production     | `make start`                      | Builds the default production stage and starts `api` + `gateway` containers.           |
+| Local development    | `make dev`                        | Builds `ptitpotebuilder`, bind-mounts source, and runs watch entrypoints.              |
+| CI quality gate      | `.github/workflows/qa.yml`        | Runs `make ci`, tests, lint, then builds the production image once with GHA cache.     |
+| Release archive      | `npm run bundle` in `release.yml` | Builds TypeScript on the runner and uploads `ptitpote.tar.gz`.                         |
+| Published GHCR image | Matrix jobs in `release.yml`      | Native `linux/amd64` and `linux/arm64` production builds, in parallel, with GHA cache. |
 
 Because the production image builds from the repository checkout, Docker layer
-caching depends on the source tree and `package*.json` files at build time. The
-Dockerfile does not copy `.env`, but the build context is the repository root, so
-keep real credentials out of tracked files and avoid using remote builders with
-local secrets in the context.
+caching depends on the source tree and `package*.json` files at build time.
+Quality Gate and GHCR publish share a GitHub Actions cache scoped per
+architecture (`ptitpote-amd64` / `ptitpote-arm64`). `.dockerignore` keeps docs
+media, `site/`, tests, and other non-runtime paths out of the build context. The
+Dockerfile does not copy `.env`, but the remaining context is still the
+repository root, so keep real credentials out of tracked files and avoid using
+remote builders with local secrets in the context.
 
 ## Runtime requirements
 
@@ -198,9 +204,9 @@ see [`docs/database.md`](database.md).
 
 ## Operational checks
 
-- **Release ran but no image was pushed:** compare the `Get version before
-release` and `Get version after release` steps. The GHCR login and image
-  builds are skipped when the version is unchanged.
+- **Release ran but no image was pushed:** check the `published` output of the
+  `release` job. The `publish-image` matrix is skipped when the version is
+  unchanged.
 - **Release fails after a semantic-release plugin bump:** check the plugin's
   required Node.js version, parser/preset changes, and any new GitHub permission
   or asset requirements before changing workflow permissions.

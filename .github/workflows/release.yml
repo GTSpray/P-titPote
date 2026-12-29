@@ -10,7 +10,6 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-      packages: write
     runs-on: ubuntu-latest
     outputs:
       published: ${{ steps.after.outputs.version != steps.before.outputs.version }}
@@ -23,10 +22,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - name: Prepare ci env
-        run: cp .env.sample .env
-      - name: Build using Docker
-        run: make bundle
+          cache: npm
+      - name: Install and bundle
+        run: |
+          npm ci
+          npm run bundle
       - name: Get version before release
         id: before
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
@@ -40,53 +40,45 @@ jobs:
       - name: Record release commit
         id: release_git
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Set up Docker Buildx
-        if: steps.before.outputs.version != steps.after.outputs.version
-        uses: docker/setup-buildx-action@v4
-      - name: Log in to GHCR
-        if: steps.before.outputs.version != steps.after.outputs.version
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish Docker image (linux/amd64)
-        if: steps.before.outputs.version != steps.after.outputs.version
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: docker/ptitpote/Dockerfile
-          platforms: linux/amd64
-          provenance: false
-          sbom: false
-          push: true
-          tags: ghcr.io/gtspray/ptitpote:${{ steps.after.outputs.version }}-amd64
-  publish-arm64:
+
+  publish-image:
     needs: release
     if: needs.release.outputs.published == 'true'
     permissions:
       contents: read
       packages: write
-    runs-on: ubuntu-24.04-arm
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            platform: linux/amd64
+            suffix: amd64
+          - runner: ubuntu-24.04-arm
+            platform: linux/arm64
+            suffix: arm64
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.release.outputs.release_sha }}
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@v4
       - name: Log in to GHCR
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish Docker image (linux/arm64)
+      - name: Publish Docker image (${{ matrix.platform }})
         uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/ptitpote/Dockerfile
-          platforms: linux/arm64
+          platforms: ${{ matrix.platform }}
           provenance: false
           sbom: false
           push: true
-          tags: ghcr.io/gtspray/ptitpote:${{ needs.release.outputs.version }}-arm64
+          tags: ghcr.io/gtspray/ptitpote:${{ needs.release.outputs.version }}-${{ matrix.suffix }}
+          cache-from: type=gha,scope=ptitpote-${{ matrix.suffix }}
+          cache-to: type=gha,mode=max,scope=ptitpote-${{ matrix.suffix }}
