@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/scenario.schema.json",
+  "id": "sanitize-ls",
+  "title": "Sanitize — lister les salons",
+  "doc": "docs/usage/sanitize/sanitize.md",
+  "chrome": {
+    "guild": { "name": "Serveur de démo" },
+    "channel": { "name": "discussion", "type": "text" },
+    "membersOnline": 8,
+    "viewer": { "name": "Modo", "status": "Online" }
+  },
+  "defaults": { "botPendingText": "Envoi de la commande..." },
+  "actions": [
+    { "type": "wait", "ms": 1200 },
+    { "type": "focusInput" },
+    { "type": "wait", "ms": 800 },
+    {
+      "type": "type",
+      "text": "/sanitize ls",
+      "revealSuggestions": {
+        "mode": "commandMatch",
+        "activeIndex": 0,
+        "suggestions": [
+          {
+            "name": "/sanitize ls",
+            "description": "lister les salons où le sanitizer est actif"
+          }
+        ]
+      }
+    },
+    { "type": "wait", "ms": 600 },
+    { "type": "pressEnter" },
+    {
+      "type": "applyState",
+      "layers": {
+        "messages": [
+          {
+            "author": {
+              "name": "P'tit Pote",
+              "bot": true,
+              "avatarUrl": "https://raw.githubusercontent.com/GTSpray/P-titPote/main/assets/ptitpote.png"
+            },
+            "timestamp": "14:13",
+            "ephemeral": true,
+            "slashInvocation": {
+              "user": { "name": "Modo", "color": "#5865f2" },
+              "command": "sanitize ls"
+            },
+            "interaction": {
+              "type": 4,
+              "data": {
+                "flags": 64,
+                "content": "Salons avec sanitizer de liens :\n<#discussion>"
+              }
+            }
+          }
+        ]
+      },
+      "holdMs": 2500
+    }
+  ],
+  "output": {
+    "directory": "docs/usage/sanitize",
+    "prefix": "sanitize-ls",
+    "video": true
+  }
+}

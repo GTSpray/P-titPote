@@ -24,6 +24,8 @@ describe('BotCannotPostInChannelError', () => {
   it.each([
     ['missingViewChannel', t('trigger.channel.missingViewChannel')],
     ['missingSendMessages', t('trigger.channel.missingSendMessages')],
+    ['missingManageMessages', t('sanitize.channel.missingManageMessages')],
+    ['missingAttachFiles', t('sanitize.channel.missingAttachFiles')],
     ['unsupportedChannel', t('trigger.channel.unsupported')],
     ['channelNotFound', t('trigger.channel.notFound')],
     ['noAppId', t('trigger.channel.unavailable')],
@@ -430,6 +432,43 @@ describe('assertBotCanPostInChannel', () => {
 
     await expect(
       assertBotCanPostInChannel(guildId, channelId),
+    ).resolves.toBeUndefined();
+  });
+
+  it('should reject when Manage Messages is required but missing', async () => {
+    registerBotRolesAndMember(CAN_POST);
+    registerGuildChannel(ChannelType.GuildText);
+
+    await expect(
+      assertBotCanPostInChannel(guildId, channelId, { manageMessages: true }),
+    ).rejects.toMatchObject({ reason: 'missingManageMessages' });
+  });
+
+  it('should reject when Attach Files is required but missing', async () => {
+    registerBotRolesAndMember(
+      `${VIEW | SEND | SEND_IN_THREADS | PermissionFlagsBits.ManageMessages}`,
+    );
+    registerGuildChannel(ChannelType.GuildText);
+
+    await expect(
+      assertBotCanPostInChannel(guildId, channelId, {
+        manageMessages: true,
+        attachFiles: true,
+      }),
+    ).rejects.toMatchObject({ reason: 'missingAttachFiles' });
+  });
+
+  it('should resolve when sanitize permissions are present', async () => {
+    registerBotRolesAndMember(
+      `${VIEW | SEND | SEND_IN_THREADS | PermissionFlagsBits.ManageMessages | PermissionFlagsBits.AttachFiles}`,
+    );
+    registerGuildChannel(ChannelType.GuildText);
+
+    await expect(
+      assertBotCanPostInChannel(guildId, channelId, {
+        manageMessages: true,
+        attachFiles: true,
+      }),
     ).resolves.toBeUndefined();
   });
 });

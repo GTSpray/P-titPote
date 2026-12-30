@@ -86,7 +86,8 @@ Required environment:
      the `gateway.activity.*` strings), so it survives every re-identify;
    - intents for guilds, guild members (privileged — enable **Server Members
      Intent** in the Discord Developer Portal), guild message reactions, guild
-     messages, and direct messages.
+     messages, direct messages, and message content (privileged — enable
+     **Message Content Intent** so `/sanitize` can read guild message text).
 6. On `Ready`, the shard stores `session_id` and `resume_gateway_url`.
 7. At process start, `src/gateway.ts` retries `GatewaySocket.connect()` (up to 5
    attempts with exponential backoff) because the first connection is not
@@ -181,7 +182,10 @@ Handlers are registered by `registerGatewayHandlers()` in
   Discord documents the command `name` only on the deprecated `interaction`
   object (`interaction_metadata` has none), so `getInteractionCommand()` reads
   both. If the probe never reacts, log a real `MESSAGE_CREATE` payload to check
-  which field Discord sends.
+  which field Discord sends. The same handler then runs the URL sanitizer when
+  `/sanitize` is enabled on the channel (see [`docs/sanitize.md`](sanitize.md)).
+- `MessageUpdate`: re-runs the URL sanitizer when an edited message still
+  contains tracking parameters.
 - `MessageReactionAdd`: if a non-bot user adds `👀` on a bot-authored message
   (the version reply), the bot removes that user's reaction through Discord
   REST.
@@ -237,6 +241,8 @@ Handlers are registered by `registerGatewayHandlers()` in
   `src/gateway/identify.ts`.
 - Gateway event typings: `src/gateway/gatewaytypes.ts`.
 - Guild persistence helper: `src/db/services/discordGuild.service.ts`.
+- URL sanitizer rewrite: `src/gateway/runUrlSanitizer.ts` (see
+  [`docs/sanitize.md`](sanitize.md)).
 - Tests: `tests/src/gateway/*.spec.ts` (`ShardSocket`, `GatewaySocket`,
-  `handlers`, `supervisor`, `connectWithRetry`, `backoff`, `IdentifyLimiter`) and
-  `tests/src/db/services/discordGuild.service.spec.ts`.
+  `handlers`, `runUrlSanitizer`, `supervisor`, `connectWithRetry`, `backoff`,
+  `IdentifyLimiter`) and `tests/src/db/services/discordGuild.service.spec.ts`.

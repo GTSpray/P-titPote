@@ -5,6 +5,7 @@ import {
   type GatewayGuildMemberAddDispatchData,
   type GatewayMessageCreateDispatchData,
   type GatewayMessageReactionAddDispatchData,
+  type GatewayMessageUpdateDispatchData,
 } from 'discord-api-types/v10';
 import { logger } from '../logger.js';
 import { discordapi } from '../utils/discordapi.js';
@@ -15,6 +16,10 @@ import { findOrCreateGuild } from '../db/services/discordGuild.service.js';
 import type { GatewaySocket } from './GatewaySocket.js';
 import { GWSEvent } from './gatewaytypes.js';
 import { runMemberJoinTrigger } from './runMemberJoinTrigger.js';
+import {
+  runUrlSanitizerOnCreate,
+  runUrlSanitizerOnUpdate,
+} from './runUrlSanitizer.js';
 
 export const PROBE_COMMAND_NAME = 'gimme version';
 export const PROBE_EMOJI = '👀';
@@ -39,6 +44,7 @@ export function getInteractionCommand(message: {
 
 export async function handleMessageCreate(
   event: GatewayMessageCreateDispatchData,
+  dbServices?: Promise<DBServices>,
 ): Promise<void> {
   try {
     const { type, name } = getInteractionCommand(event);
@@ -54,8 +60,22 @@ export async function handleMessageCreate(
         ),
       );
     }
+    if (dbServices) {
+      await runUrlSanitizerOnCreate(await dbServices, event);
+    }
   } catch (err) {
     logger.error('gateway message_create handler failed', { err });
+  }
+}
+
+export async function handleMessageUpdate(
+  event: GatewayMessageUpdateDispatchData,
+  dbServices: Promise<DBServices>,
+): Promise<void> {
+  try {
+    await runUrlSanitizerOnUpdate(await dbServices, event);
+  } catch (err) {
+    logger.error('gateway message_update handler failed', { err });
   }
 }
 
@@ -156,7 +176,11 @@ export function registerGatewayHandlers(
   });
 
   gateway.on(GatewayDispatchEvents.MessageCreate, ({ event }) => {
-    void handleMessageCreate(event);
+    void handleMessageCreate(event, dbServices);
+  });
+
+  gateway.on(GatewayDispatchEvents.MessageUpdate, ({ event }) => {
+    void handleMessageUpdate(event, dbServices);
   });
 
   gateway.on(GatewayDispatchEvents.MessageReactionAdd, ({ event }) => {

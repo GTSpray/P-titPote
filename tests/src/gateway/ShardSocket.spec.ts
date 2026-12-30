@@ -41,7 +41,8 @@ const intents =
   GatewayIntentBits.GuildMembers |
   GatewayIntentBits.GuildMessageReactions |
   GatewayIntentBits.GuildMessages |
-  GatewayIntentBits.DirectMessages;
+  GatewayIntentBits.DirectMessages |
+  GatewayIntentBits.MessageContent;
 
 const identify = (shards: number | null = null, presence: object = {}) => ({
   op: GatewayOpcodes.Identify,

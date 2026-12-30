@@ -4,6 +4,7 @@ import { gimme } from './gimme/index.js';
 import { poll } from './poll/index.js';
 import { trigger } from './trigger/index.js';
 import { remind } from './remind/index.js';
+import { sanitize } from './sanitize/index.js';
 
 export const slashcommands: Record<string, SlashCommandDeclaration<any>> = {
   alias,
@@ -11,6 +12,7 @@ export const slashcommands: Record<string, SlashCommandDeclaration<any>> = {
   poll,
   trigger,
   remind,
+  sanitize,
 };
 
 export const slashcommandsRegister = Object.keys(slashcommands).map((name) => {

@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/scenario.schema.json",
+  "id": "sanitize-clean",
+  "title": "Sanitize — nettoyer un lien tracké",
+  "doc": "docs/usage/sanitize/sanitize.md",
+  "chrome": {
+    "guild": { "name": "Serveur de démo" },
+    "channel": { "name": "discussion", "type": "text" },
+    "membersOnline": 8,
+    "viewer": { "name": "Alex", "status": "Online" }
+  },
+  "users": [{ "id": "1", "name": "Alex" }],
+  "defaults": { "botPendingText": "Envoi de la commande..." },
+  "actions": [
+    {
+      "type": "applyState",
+      "holdMs": 2200,
+      "layers": {
+        "messages": [
+          {
+            "author": { "name": "Alex", "color": "#57F287" },
+            "content": "voir https://example.com/article?utm_source=newsletter&id=123",
+            "timestamp": "14:20"
+          }
+        ]
+      }
+    },
+    { "type": "wait", "ms": 800 },
+    {
+      "type": "applyState",
+      "layers": {
+        "messages": [
+          {
+            "author": {
+              "name": "P'tit Pote",
+              "bot": true,
+              "avatarUrl": "https://raw.githubusercontent.com/GTSpray/P-titPote/main/assets/ptitpote.png"
+            },
+            "content": "voir https://example.com/article?id=123\n-# <@1>",
+            "timestamp": "14:20"
+          }
+        ]
+      },
+      "holdMs": 2800
+    }
+  ],
+  "output": {
+    "directory": "docs/usage/sanitize",
+    "prefix": "sanitize-clean",
+    "video": true
+  }
+}

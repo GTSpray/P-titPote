@@ -34,6 +34,8 @@
     "@mikro-orm/decorators": "^7.2.16",
     "@mikro-orm/mariadb": "^7.2.16",
     "@mikro-orm/migrations": "^7.2.16",
+    "@url-sanitize/core": "^2.4.15",
+    "@url-sanitize/merged": "^2.4.15",
     "bufferutil": "^4.3.0",
     "discord-interactions": "^4.4.0",
     "discord.js": "^14.29.0",

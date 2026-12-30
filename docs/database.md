@@ -1,8 +1,9 @@
 # Database and migration workflow
 
 P'tit Pote stores guild-scoped command state in MariaDB through MikroORM. The
-database is used by aliases, polls, triggers, thread reminders, and the gateway
-`GuildCreate` handler (which ensures a `DiscordGuild` row exists).
+database is used by aliases, polls, triggers, thread reminders, per-channel URL
+sanitizer opt-in, and the gateway `GuildCreate` handler (which ensures a
+`DiscordGuild` row exists).
 
 ## Runtime architecture
 
@@ -46,18 +47,19 @@ The `deletedAt` field is part of uniqueness constraints for guilds, aliases,
 poll responses, and thread reminders. This lets soft-deleted records keep
 historical values while active rows still enforce uniqueness.
 
-| Entity           | Purpose                                                                                |
-| ---------------- | -------------------------------------------------------------------------------------- |
-| `DiscordGuild`   | One row per Discord guild, owning aliases, polls, triggers, and reminders.             |
-| `MessageAliased` | Reusable alias text scoped to a guild and alias name.                                  |
-| `GuildTrigger`   | Named trigger header (`kind`, `enabled`, soft-delete). Max 10 non-deleted per guild.   |
-| `TriggerMessage` | Welcome-message config (`channelId`, `message`) OneToOne with `GuildTrigger`.          |
-| `TriggerRole`    | Welcome-role config (`roleId`) OneToOne with `GuildTrigger`.                           |
-| `Poll`           | Poll title, optional voting role, publication date, and close date.                    |
-| `PollStep`       | Ordered poll questions and optional descriptions.                                      |
-| `PollChoice`     | Ordered selectable answers for a poll question.                                        |
-| `PollResp`       | One member's answer for one poll step, either a choice or free text.                   |
-| `ThreadRemind`   | One idle-bump reminder for a Discord thread, with owner, threshold, and next due time. |
+| Entity               | Purpose                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| `DiscordGuild`       | One row per Discord guild, owning aliases, polls, triggers, reminders, and sanitizer opt-in. |
+| `MessageAliased`     | Reusable alias text scoped to a guild and alias name.                                        |
+| `GuildTrigger`       | Named trigger header (`kind`, `enabled`, soft-delete). Max 10 non-deleted per guild.         |
+| `TriggerMessage`     | Welcome-message config (`channelId`, `message`) OneToOne with `GuildTrigger`.                |
+| `TriggerRole`        | Welcome-role config (`roleId`) OneToOne with `GuildTrigger`.                                 |
+| `Poll`               | Poll title, optional voting role, publication date, and close date.                          |
+| `PollStep`           | Ordered poll questions and optional descriptions.                                            |
+| `PollChoice`         | Ordered selectable answers for a poll question.                                              |
+| `PollResp`           | One member's answer for one poll step, either a choice or free text.                         |
+| `ThreadRemind`       | One idle-bump reminder for a Discord thread, with owner, threshold, and next due time.       |
+| `ChannelUrlSanitize` | Per-channel URL sanitizer opt-in. Presence of an active row means the channel is enabled.    |
 
 Command handlers must keep lookups guild-scoped. Prefer
 `findOrCreateGuild` from `discordGuild.service.ts` when a handler needs an
@@ -90,6 +92,18 @@ When the loop finds that the bot left a guild, a thread disappeared, or a thread
 was archived, it soft-deletes the matching reminders instead of deleting rows.
 See [`docs/remind.md`](remind.md) for the full runtime workflow and Discord REST
 checks.
+
+### Channel URL sanitizer records
+
+`ChannelUrlSanitize` rows are owned by `DiscordGuild.channelUrlSanitizes` and
+are created by `/sanitize on`. Important columns and constraints:
+
+- `server_id` references `discord_guild.id`.
+- `channel_id` stores the parent text-channel snowflake, never a thread id.
+- Unique `(channel_id, deleted_at)` keeps one active opt-in per channel and
+  still allows `/sanitize off` followed by a later `/sanitize on`.
+
+See [`docs/sanitize.md`](sanitize.md) for the gateway rewrite flow.
 
 ## Migration workflow
 

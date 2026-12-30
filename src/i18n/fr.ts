@@ -162,6 +162,26 @@ export const fr = {
   'remind.status.inactive': 'Ahem... pas de rappel sur ce fil 🤷',
   'remind.off.success': 'Ok! Plus de rappel sur ce fil ;)',
   'remind.bump.message': '⬆️',
+  'sanitize.description': 'Nettoyer les liens trackés dans un salon',
+  'sanitize.sub.on.description': 'activer le sanitizer dans ce salon',
+  'sanitize.sub.off.description': 'désactiver le sanitizer dans ce salon',
+  'sanitize.sub.status.description':
+    'voir si le sanitizer est actif dans ce salon',
+  'sanitize.sub.ls.description': 'lister les salons où le sanitizer est actif',
+  'sanitize.on.success': 'Ok! Je nettoierai les liens trackés dans ce salon ;)',
+  'sanitize.on.already':
+    'Ahem... le sanitizer de liens est déjà actif dans ce salon 🤷',
+  'sanitize.off.success': 'Ok! Je ne toucherai plus aux liens dans ce salon ;)',
+  'sanitize.off.inactive':
+    'Ahem... le sanitizer de liens est déjà inactif dans ce salon 🤷',
+  'sanitize.status.active': 'Sanitizer de liens : actif dans ce salon',
+  'sanitize.status.inactive': 'Sanitizer de liens : inactif dans ce salon',
+  'sanitize.ls.empty': "Ahem... aucun salon n'a le sanitizer de liens 🤷",
+  'sanitize.ls.list': 'Salons avec sanitizer de liens :\n{channels}',
+  'sanitize.channel.missingManageMessages':
+    'Ahem... il me faut la permission Gérer les messages 🤷',
+  'sanitize.channel.missingAttachFiles':
+    'Ahem... il me faut la permission Joindre des fichiers 🤷',
 } as const;
 
 export type TranslationKey = keyof typeof fr;
