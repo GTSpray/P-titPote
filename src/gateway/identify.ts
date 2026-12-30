@@ -10,7 +10,8 @@ export const GATEWAY_INTENTS =
   GatewayIntentBits.GuildMembers |
   GatewayIntentBits.GuildMessageReactions |
   GatewayIntentBits.GuildMessages |
-  GatewayIntentBits.DirectMessages;
+  GatewayIntentBits.DirectMessages |
+  GatewayIntentBits.MessageContent;
 
 export function buildIdentifyPayload(options: {
   token: string;

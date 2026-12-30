@@ -17,7 +17,14 @@ export type BotChannelPostError =
   | 'channelNotFound'
   | 'missingViewChannel'
   | 'missingSendMessages'
+  | 'missingManageMessages'
+  | 'missingAttachFiles'
   | 'unsupportedChannel';
+
+export type BotChannelPostOptions = {
+  manageMessages?: boolean;
+  attachFiles?: boolean;
+};
 
 export class BotCannotPostInChannelError extends Error {
   constructor(public readonly reason: BotChannelPostError) {
@@ -31,6 +38,10 @@ export class BotCannotPostInChannelError extends Error {
         return t('trigger.channel.missingViewChannel');
       case 'missingSendMessages':
         return t('trigger.channel.missingSendMessages');
+      case 'missingManageMessages':
+        return t('sanitize.channel.missingManageMessages');
+      case 'missingAttachFiles':
+        return t('sanitize.channel.missingAttachFiles');
       case 'unsupportedChannel':
         return t('trigger.channel.unsupported');
       case 'channelNotFound':
@@ -137,6 +148,7 @@ const hasPermission = (permissions: bigint, flag: bigint): boolean =>
 export const assertBotCanPostInChannel = async (
   guildId: string,
   channelId: string,
+  options: BotChannelPostOptions = {},
 ): Promise<void> => {
   const botUserId = process.env.APP_ID;
   if (!botUserId) {
@@ -209,5 +221,19 @@ export const assertBotCanPostInChannel = async (
 
   if (!hasPermission(permissions, sendFlag)) {
     throw new BotCannotPostInChannelError('missingSendMessages');
+  }
+
+  if (
+    options.manageMessages &&
+    !hasPermission(permissions, PermissionFlagsBits.ManageMessages)
+  ) {
+    throw new BotCannotPostInChannelError('missingManageMessages');
+  }
+
+  if (
+    options.attachFiles &&
+    !hasPermission(permissions, PermissionFlagsBits.AttachFiles)
+  ) {
+    throw new BotCannotPostInChannelError('missingAttachFiles');
   }
 };

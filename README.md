@@ -17,7 +17,7 @@
 ## About
 
 **P'tit Pote** is a Discord bot for polls, reusable message aliases, event based
-triggers, reminders, and a few utility commands. It is built with TypeScript, Express,
+triggers, reminders, per-channel link sanitizing, and a few utility commands. It is built with TypeScript, Express,
 Discord.js, MariaDB, and MikroORM.
 
 The documentation is split for two audiences:
@@ -51,6 +51,7 @@ The site home is sourced from [`docs/usage/README.md`](docs/usage/README.md).
 - [`docs/usage/alias/alias.md`](docs/usage/alias/alias.md) — store, post, and remove reusable message aliases
 - [`docs/usage/trigger/trigger.md`](docs/usage/trigger/trigger.md) — event-driven automations (currently join: welcome message or welcome role)
 - [`docs/usage/remind/remind.md`](docs/usage/remind/remind.md) — bump forgotten threads after idle days
+- [`docs/usage/sanitize/sanitize.md`](docs/usage/sanitize/sanitize.md) — clean tracking from links in selected channels
 - [`docs/usage/gimme/gimme.md`](docs/usage/gimme/gimme.md) — otter image, emoji gallery, and version
 
 ---
@@ -106,13 +107,15 @@ Required permissions:
 - Manage Roles (for `/trigger` welcome roles — required, or Discord returns
   `Missing Access` when assigning roles)
 - Send Messages
+- Attach Files
 - Use external Emojis
 
 The bot’s role must also sit **above** any welcome role in
 Server Settings → Roles.
 
 Also enable the privileged **Server Members Intent** in the Discord Developer
-Portal so join triggers receive `GuildMemberAdd` events.
+Portal so join triggers receive `GuildMemberAdd` events, and the privileged
+**Message Content Intent** so `/sanitize` can read guild message text.
 
 For more details, see [Discord's getting started guide](https://docs.discord.com/developers/quick-start/getting-started).
 
@@ -196,6 +199,7 @@ These guides describe architecture, services, and implementation details:
 - [`docs/gimme.md`](docs/gimme.md) — gimme utility command dispatch, emoji extraction, and troubleshooting
 - [`docs/poll.md`](docs/poll.md) — poll modal/button lifecycle, persistence, reports, and troubleshooting
 - [`docs/remind.md`](docs/remind.md) — thread idle reminders, periodic loop, and soft-delete cleanup
+- [`docs/sanitize.md`](docs/sanitize.md) — per-channel URL sanitizer, gateway rewrite, and troubleshooting
 - [`docs/gateway.md`](docs/gateway.md) — Discord Gateway service lifecycle, events, and troubleshooting
 - [`docs/database.md`](docs/database.md) — MikroORM/MariaDB entities, migrations, tests, and runbook
 - [`docs/testing.md`](docs/testing.md) — Vitest setup, TypeScript lint gate, database isolation, mocks, and troubleshooting
@@ -243,6 +247,7 @@ P-titPote/
 │   ├── gimme.md                 # Gimme command technical guide
 │   ├── poll.md                  # Poll workflow technical guide
 │   ├── remind.md                # Thread remind technical guide
+│   ├── sanitize.md              # URL sanitizer technical guide
 │   ├── gateway.md               # Gateway service technical guide
 │   ├── database.md              # Database and migration runbook
 │   ├── testing.md               # Vitest, lint, and test infrastructure guide

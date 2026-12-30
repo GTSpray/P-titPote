@@ -17,6 +17,10 @@
       "link": "/remind/"
     },
     {
+      "text": "/sanitize",
+      "link": "/sanitize/"
+    },
+    {
       "text": "/trigger",
       "link": "/trigger/"
     }

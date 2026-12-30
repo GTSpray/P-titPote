@@ -10,6 +10,7 @@ import { MessageAliased } from './MessageAliased.entity.js';
 import { Poll } from './Poll.entity.js';
 import { GuildTrigger } from './GuildTrigger.entity.js';
 import { ThreadRemind } from './ThreadRemind.entity.js';
+import { ChannelUrlSanitize } from './ChannelUrlSanitize.entity.js';
 
 @Entity()
 @Unique({
@@ -36,4 +37,8 @@ export class DiscordGuild extends EntityBase {
   triggers: Collection<GuildTrigger> = new Collection<GuildTrigger>(this);
   @OneToMany(() => ThreadRemind, (remind) => remind.server)
   threadReminds: Collection<ThreadRemind> = new Collection<ThreadRemind>(this);
+
+  @OneToMany(() => ChannelUrlSanitize, (sanitize) => sanitize.server)
+  channelUrlSanitizes: Collection<ChannelUrlSanitize> =
+    new Collection<ChannelUrlSanitize>(this);
 }

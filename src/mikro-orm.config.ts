@@ -19,6 +19,7 @@ import { GuildTrigger } from './db/entities/GuildTrigger.entity.js';
 import { TriggerMessage } from './db/entities/TriggerMessage.entity.js';
 import { TriggerRole } from './db/entities/TriggerRole.entity.js';
 import { ThreadRemind } from './db/entities/ThreadRemind.entity.js';
+import { ChannelUrlSanitize } from './db/entities/ChannelUrlSanitize.entity.js';
 
 class CustomLogger extends DefaultLogger {
   override logQuery(context: { query: string } & LogContext): void {
@@ -66,6 +67,7 @@ const config: Options = defineConfig({
     TriggerMessage,
     TriggerRole,
     ThreadRemind,
+    ChannelUrlSanitize,
   ],
   debug: true,
   loggerFactory: (options) => new CustomLogger(options),
